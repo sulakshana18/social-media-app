@@ -1,0 +1,189 @@
+/* ========================================
+   REELS PAGE
+======================================== */
+
+body{
+  background: #000;
+  overflow: hidden;
+}
+
+/* CONTAINER */
+.reels-container{
+  width: 100%;
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+}
+
+/* REEL CARD */
+.reel-card{
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  scroll-snap-align: start;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* VIDEO */
+.reel-card video{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* OVERLAY */
+.reel-overlay{
+  position: absolute;
+  bottom: 40px;
+  left: 20px;
+  color: #fff;
+  z-index: 2;
+}
+
+/* USER */
+.reel-user{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.reel-user img{
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.reel-user h4{
+  font-size: 18px;
+}
+
+.reel-user p{
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* CAPTION */
+.reel-caption p{
+  max-width: 350px;
+  line-height: 1.5;
+}
+
+/* ACTIONS */
+.reel-actions{
+  position: absolute;
+  right: 20px;
+  bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 2;
+}
+
+.reel-actions button{
+  border: none;
+  background: transparent;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 22px;
+}
+
+.reel-actions span{
+  font-size: 13px;
+}
+
+/* UPLOAD BUTTON */
+.upload-reel-btn{
+  position: fixed;
+  right: 25px;
+  top: 25px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: #4f46e5;
+  color: #fff;
+  font-size: 22px;
+  z-index: 10;
+}
+
+/* MODAL */
+.upload-modal{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+}
+
+.upload-modal.active{
+  display: flex;
+}
+
+.upload-modal-content{
+  width: 90%;
+  max-width: 500px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 20px;
+}
+
+/* HEADER */
+.modal-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-header button{
+  border: none;
+  background: transparent;
+  font-size: 20px;
+}
+
+/* FORM */
+#uploadReelForm{
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#uploadReelForm textarea{
+  min-height: 120px;
+  resize: none;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+}
+
+#uploadReelForm button{
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: #4f46e5;
+  color: #fff;
+  font-size: 15px;
+}
+
+/* MOBILE */
+@media(max-width: 600px){
+
+  .reel-overlay{
+    left: 15px;
+    bottom: 30px;
+  }
+
+  .reel-actions{
+    right: 15px;
+  }
+
+}

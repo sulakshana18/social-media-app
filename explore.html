@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Explore - SocialConnect</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/explore.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+
+    <div class="logo">
+      <h2>SocialConnect</h2>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-box">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search posts, users, hashtags...">
+    </div>
+
+    <!-- NAV ICONS -->
+    <div class="nav-icons">
+      <a href="index.html">
+        <i class="fa-solid fa-house"></i>
+      </a>
+
+      <a href="messages.html">
+        <i class="fa-solid fa-message"></i>
+      </a>
+
+      <a href="profile.html">
+        <i class="fa-solid fa-user"></i>
+      </a>
+    </div>
+
+  </nav>
+
+  <!-- MAIN CONTAINER -->
+  <div class="explore-container">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="left-sidebar">
+
+      <ul>
+        <li><i class="fa-solid fa-fire"></i> Trending</li>
+        <li><i class="fa-solid fa-image"></i> Photos</li>
+        <li><i class="fa-solid fa-video"></i> Videos</li>
+        <li><i class="fa-solid fa-hashtag"></i> Hashtags</li>
+        <li><i class="fa-solid fa-user-group"></i> Communities</li>
+      </ul>
+
+    </aside>
+
+    <!-- EXPLORE FEED -->
+    <main class="explore-feed">
+
+      <div class="explore-header">
+        <h2>Explore</h2>
+        <p>Discover trending content and creators</p>
+      </div>
+
+      <!-- TRENDING TAGS -->
+      <section class="trending-tags">
+
+        <button>#Technology</button>
+        <button>#Programming</button>
+        <button>#Gaming</button>
+        <button>#Travel</button>
+        <button>#Music</button>
+        <button>#Photography</button>
+
+      </section>
+
+      <!-- POSTS GRID -->
+      <section class="posts-grid" id="postsGrid">
+
+        <!-- POST CARD 1 -->
+        <div class="explore-card">
+
+          <img
+            src="assets/images/post1.jpg"
+            alt="post image">
+
+          <div class="card-overlay">
+
+            <div class="card-info">
+              <span>
+                <i class="fa-solid fa-heart"></i>
+                1.2K
+              </span>
+
+              <span>
+                <i class="fa-solid fa-comment"></i>
+                320
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- POST CARD 2 -->
+        <div class="explore-card">
+
+          <img
+            src="assets/images/post2.jpg"
+            alt="post image">
+
+          <div class="card-overlay">
+
+            <div class="card-info">
+              <span>
+                <i class="fa-solid fa-heart"></i>
+                890
+              </span>
+
+              <span>
+                <i class="fa-solid fa-comment"></i>
+                120
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- POST CARD 3 -->
+        <div class="explore-card">
+
+          <img
+            src="assets/images/post3.jpg"
+            alt="post image">
+
+          <div class="card-overlay">
+
+            <div class="card-info">
+              <span>
+                <i class="fa-solid fa-heart"></i>
+                2.4K
+              </span>
+
+              <span>
+                <i class="fa-solid fa-comment"></i>
+                560
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- POST CARD 4 -->
+        <div class="explore-card">
+
+          <img
+            src="assets/images/post4.jpg"
+            alt="post image">
+
+          <div class="card-overlay">
+
+            <div class="card-info">
+              <span>
+                <i class="fa-solid fa-heart"></i>
+                950
+              </span>
+
+              <span>
+                <i class="fa-solid fa-comment"></i>
+                145
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="right-sidebar">
+
+      <div class="suggested-users">
+
+        <h3>Suggested Users</h3>
+
+        <!-- USER CARD -->
+        <div class="user-card">
+
+          <img
+            src="assets/avatars/user1.jpg"
+            alt="user">
+
+          <div>
+            <h4>John Doe</h4>
+            <p>@johndoe</p>
+          </div>
+
+          <button>Follow</button>
+
+        </div>
+
+        <!-- USER CARD -->
+        <div class="user-card">
+
+          <img
+            src="assets/avatars/user2.jpg"
+            alt="user">
+
+          <div>
+            <h4>Sarah Smith</h4>
+            <p>@sarah</p>
+          </div>
+
+          <button>Follow</button>
+
+        </div>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+  <!-- JS FILES -->
+  <script src="js/supabase.js"></script>
+  <script src="js/explore.js"></script>
+
+</body>
+</html>

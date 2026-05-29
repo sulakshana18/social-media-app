@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Create Post - SocialConnect</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/post.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+
+    <div class="logo">
+      <h2>SocialConnect</h2>
+    </div>
+
+    <div class="nav-icons">
+
+      <a href="index.html">
+        <i class="fa-solid fa-house"></i>
+      </a>
+
+      <a href="explore.html">
+        <i class="fa-solid fa-compass"></i>
+      </a>
+
+      <a href="messages.html">
+        <i class="fa-solid fa-message"></i>
+      </a>
+
+      <a href="profile.html">
+        <i class="fa-solid fa-user"></i>
+      </a>
+
+    </div>
+
+  </nav>
+
+  <!-- CREATE POST CONTAINER -->
+  <div class="post-container">
+
+    <div class="post-card">
+
+      <!-- HEADER -->
+      <div class="post-header">
+
+        <img
+          src="assets/avatars/user.png"
+          alt="profile">
+
+        <div>
+          <h3>John Doe</h3>
+          <p>Create a new post</p>
+        </div>
+
+      </div>
+
+      <!-- FORM -->
+      <form id="createPostForm">
+
+        <!-- TEXTAREA -->
+        <textarea
+          id="caption"
+          placeholder="What's on your mind?"
+          required></textarea>
+
+        <!-- IMAGE PREVIEW -->
+        <div class="image-preview" id="imagePreview">
+
+          <img
+            id="previewImage"
+            src=""
+            alt="preview">
+
+        </div>
+
+        <!-- UPLOAD SECTION -->
+        <div class="upload-section">
+
+          <label for="imageUpload" class="upload-btn">
+
+            <i class="fa-solid fa-image"></i>
+            Upload Photo
+
+          </label>
+
+          <input
+            type="file"
+            id="imageUpload"
+            accept="image/*"
+            hidden>
+
+        </div>
+
+        <!-- POST OPTIONS -->
+        <div class="post-options">
+
+          <div class="option">
+            <i class="fa-solid fa-earth-americas"></i>
+            Public
+          </div>
+
+          <div class="option">
+            <i class="fa-solid fa-user-group"></i>
+            Friends
+          </div>
+
+          <div class="option">
+            <i class="fa-solid fa-lock"></i>
+            Private
+          </div>
+
+        </div>
+
+        <!-- SUBMIT BUTTON -->
+        <button
+          type="submit"
+          class="post-btn">
+
+          <i class="fa-solid fa-paper-plane"></i>
+          Publish Post
+
+        </button>
+
+      </form>
+
+    </div>
+
+    <!-- RECENT POSTS -->
+    <div class="recent-posts">
+
+      <h3>Recent Posts</h3>
+
+      <!-- POST ITEM -->
+      <div class="recent-post-card">
+
+        <img
+          src="assets/images/post1.jpg"
+          alt="post">
+
+        <div class="recent-post-info">
+          <p>Exploring new technologies 🚀</p>
+          <span>120 Likes</span>
+        </div>
+
+      </div>
+
+      <!-- POST ITEM -->
+      <div class="recent-post-card">
+
+        <img
+          src="assets/images/post2.jpg"
+          alt="post">
+
+        <div class="recent-post-info">
+          <p>Frontend development journey 💻</p>
+          <span>95 Likes</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+  <!-- JS -->
+  <script src="js/supabase.js"></script>
+  <script src="js/upload.js"></script>
+  <script src="js/posts.js"></script>
+
+</body>
+</html>

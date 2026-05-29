@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Messages - SocialConnect</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/messages.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+
+    <div class="logo">
+      <h2>SocialConnect</h2>
+    </div>
+
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Search messages..."
+        id="messageSearch">
+    </div>
+
+    <div class="nav-icons">
+
+      <a href="index.html">
+        <i class="fa-solid fa-house"></i>
+      </a>
+
+      <a href="explore.html">
+        <i class="fa-solid fa-compass"></i>
+      </a>
+
+      <a href="profile.html">
+        <i class="fa-solid fa-user"></i>
+      </a>
+
+    </div>
+
+  </nav>
+
+  <!-- MAIN CHAT CONTAINER -->
+  <div class="messages-container">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="chat-sidebar">
+
+      <div class="chat-header">
+        <h3>Messages</h3>
+
+        <button class="new-chat-btn">
+          <i class="fa-solid fa-pen"></i>
+        </button>
+      </div>
+
+      <!-- SEARCH USER -->
+      <div class="chat-search">
+
+        <input
+          type="text"
+          placeholder="Search users...">
+
+      </div>
+
+      <!-- CHAT LIST -->
+      <div class="chat-list">
+
+        <!-- CHAT ITEM -->
+        <div class="chat-item active">
+
+          <img
+            src="assets/avatars/user1.jpg"
+            alt="user">
+
+          <div class="chat-details">
+            <h4>John Doe</h4>
+            <p>Hey! How are you?</p>
+          </div>
+
+          <span class="chat-time">2m</span>
+
+        </div>
+
+        <!-- CHAT ITEM -->
+        <div class="chat-item">
+
+          <img
+            src="assets/avatars/user2.jpg"
+            alt="user">
+
+          <div class="chat-details">
+            <h4>Sarah Smith</h4>
+            <p>Let's meet tomorrow.</p>
+          </div>
+
+          <span class="chat-time">10m</span>
+
+        </div>
+
+        <!-- CHAT ITEM -->
+        <div class="chat-item">
+
+          <img
+            src="assets/avatars/user3.jpg"
+            alt="user">
+
+          <div class="chat-details">
+            <h4>Michael</h4>
+            <p>Check your notifications.</p>
+          </div>
+
+          <span class="chat-time">1h</span>
+
+        </div>
+
+      </div>
+
+    </aside>
+
+    <!-- CHAT AREA -->
+    <main class="chat-main">
+
+      <!-- CHAT TOP -->
+      <div class="chat-top">
+
+        <div class="chat-user-info">
+
+          <img
+            src="assets/avatars/user1.jpg"
+            alt="user">
+
+          <div>
+            <h4>John Doe</h4>
+            <p class="online-status">Online</p>
+          </div>
+
+        </div>
+
+        <div class="chat-actions">
+
+          <button>
+            <i class="fa-solid fa-phone"></i>
+          </button>
+
+          <button>
+            <i class="fa-solid fa-video"></i>
+          </button>
+
+          <button>
+            <i class="fa-solid fa-circle-info"></i>
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- CHAT MESSAGES -->
+      <div class="chat-messages" id="chatMessages">
+
+        <!-- RECEIVED MESSAGE -->
+        <div class="message received">
+
+          <p>Hello 👋</p>
+
+          <span>10:00 AM</span>
+
+        </div>
+
+        <!-- SENT MESSAGE -->
+        <div class="message sent">
+
+          <p>Hey! How are you?</p>
+
+          <span>10:01 AM</span>
+
+        </div>
+
+        <!-- RECEIVED MESSAGE -->
+        <div class="message received">
+
+          <p>I'm doing great. Working on my social media app 🚀</p>
+
+          <span>10:02 AM</span>
+
+        </div>
+
+      </div>
+
+      <!-- MESSAGE INPUT -->
+      <div class="chat-input-area">
+
+        <button class="emoji-btn">
+          <i class="fa-regular fa-face-smile"></i>
+        </button>
+
+        <input
+          type="text"
+          id="messageInput"
+          placeholder="Type a message...">
+
+        <button class="attach-btn">
+          <i class="fa-solid fa-paperclip"></i>
+        </button>
+
+        <button class="send-btn" id="sendBtn">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+  <!-- JS -->
+  <script src="js/supabase.js"></script>
+  <script src="js/messages.js"></script>
+
+</body>
+</html>

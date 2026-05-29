@@ -1,0 +1,227 @@
+<!-- ========================================
+     MODAL COMPONENT
+======================================== -->
+
+<!-- CREATE POST MODAL -->
+<div class="modal" id="postModal">
+
+  <div class="modal-content">
+
+    <!-- MODAL HEADER -->
+    <div class="modal-header">
+
+      <h3>Create Post</h3>
+
+      <button class="close-modal" id="closeModal">
+
+        <i class="fa-solid fa-xmark"></i>
+
+      </button>
+
+    </div>
+
+    <!-- MODAL BODY -->
+    <div class="modal-body">
+
+      <!-- USER INFO -->
+      <div class="modal-user">
+
+        <img
+          src="../assets/avatars/user.png"
+          alt="profile">
+
+        <div>
+
+          <h4>John Doe</h4>
+
+          <p>Public Post</p>
+
+        </div>
+
+      </div>
+
+      <!-- POST FORM -->
+      <form id="createPostForm">
+
+        <!-- TEXTAREA -->
+        <textarea
+          id="postText"
+          placeholder="What's on your mind?"
+          required></textarea>
+
+        <!-- IMAGE PREVIEW -->
+        <div class="image-preview" id="imagePreview">
+
+          <img
+            id="previewImage"
+            src=""
+            alt="preview">
+
+        </div>
+
+        <!-- UPLOAD OPTIONS -->
+        <div class="upload-options">
+
+          <!-- IMAGE -->
+          <label for="uploadImage" class="upload-btn">
+
+            <i class="fa-solid fa-image"></i>
+
+            <span>Photo</span>
+
+          </label>
+
+          <input
+            type="file"
+            id="uploadImage"
+            accept="image/*"
+            hidden>
+
+          <!-- VIDEO -->
+          <label for="uploadVideo" class="upload-btn">
+
+            <i class="fa-solid fa-video"></i>
+
+            <span>Video</span>
+
+          </label>
+
+          <input
+            type="file"
+            id="uploadVideo"
+            accept="video/*"
+            hidden>
+
+          <!-- EMOJI -->
+          <button
+            type="button"
+            class="upload-btn emoji-btn">
+
+            <i class="fa-regular fa-face-smile"></i>
+
+            <span>Emoji</span>
+
+          </button>
+
+        </div>
+
+        <!-- PRIVACY -->
+        <div class="privacy-select">
+
+          <label for="privacy">
+
+            <i class="fa-solid fa-earth-americas"></i>
+
+            Privacy
+
+          </label>
+
+          <select id="privacy">
+
+            <option value="public">
+              Public
+            </option>
+
+            <option value="friends">
+              Friends
+            </option>
+
+            <option value="private">
+              Only Me
+            </option>
+
+          </select>
+
+        </div>
+
+        <!-- SUBMIT BUTTON -->
+        <button
+          type="submit"
+          class="submit-post-btn">
+
+          <i class="fa-solid fa-paper-plane"></i>
+
+          Publish Post
+
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ========================================
+     DELETE CONFIRMATION MODAL
+======================================== -->
+
+<div class="modal" id="deleteModal">
+
+  <div class="modal-content small-modal">
+
+    <div class="modal-header">
+
+      <h3>Delete Post</h3>
+
+      <button class="close-modal">
+
+        <i class="fa-solid fa-xmark"></i>
+
+      </button>
+
+    </div>
+
+    <div class="modal-body text-center">
+
+      <i class="fa-solid fa-trash delete-icon"></i>
+
+      <p>
+        Are you sure you want to delete this post?
+      </p>
+
+      <div class="modal-actions">
+
+        <button class="cancel-btn">
+
+          Cancel
+
+        </button>
+
+        <button class="delete-btn">
+
+          Delete
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ========================================
+     IMAGE VIEW MODAL
+======================================== -->
+
+<div class="modal" id="imageModal">
+
+  <div class="image-modal-content">
+
+    <button class="close-image-modal">
+
+      <i class="fa-solid fa-xmark"></i>
+
+    </button>
+
+    <img
+      src="../assets/images/post1.jpg"
+      alt="full image"
+      id="fullImage">
+
+  </div>
+
+</div>

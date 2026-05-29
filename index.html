@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>SocialConnect</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+
+    <div class="logo">
+      <h2>SocialConnect</h2>
+    </div>
+
+    <div class="search-box">
+      <input type="text" placeholder="Search users..." />
+    </div>
+
+    <div class="nav-icons">
+      <i class="fa-solid fa-house"></i>
+      <i class="fa-solid fa-message"></i>
+      <i class="fa-solid fa-bell"></i>
+      <i class="fa-solid fa-user"></i>
+    </div>
+
+  </nav>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="left-sidebar">
+
+      <ul>
+        <li><i class="fa-solid fa-house"></i> Home</li>
+        <li><i class="fa-solid fa-user-group"></i> Friends</li>
+        <li><i class="fa-solid fa-video"></i> Reels</li>
+        <li><i class="fa-solid fa-store"></i> Marketplace</li>
+        <li><i class="fa-solid fa-gear"></i> Settings</li>
+      </ul>
+
+    </aside>
+
+    <!-- FEED SECTION -->
+    <main class="feed">
+
+      <!-- CREATE POST -->
+      <div class="create-post">
+
+        <textarea
+          placeholder="What's on your mind?"
+          id="postInput"></textarea>
+
+        <button id="postBtn">Post</button>
+
+      </div>
+
+      <!-- POSTS CONTAINER -->
+      <div id="postsContainer">
+
+        <!-- SAMPLE POST -->
+        <div class="post-card">
+
+          <div class="post-header">
+            <img src="assets/avatars/user.png" alt="user">
+
+            <div>
+              <h4>John Doe</h4>
+              <p>2 mins ago</p>
+            </div>
+          </div>
+
+          <div class="post-content">
+            <p>Hello everyone 👋</p>
+
+            <img src="assets/images/post1.jpg" alt="post image">
+          </div>
+
+          <div class="post-actions">
+            <button><i class="fa-solid fa-heart"></i> Like</button>
+
+            <button><i class="fa-solid fa-comment"></i> Comment</button>
+
+            <button><i class="fa-solid fa-share"></i> Share</button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="right-sidebar">
+
+      <h3>Trending</h3>
+
+      <div class="trend-card">
+        <p>#Technology</p>
+      </div>
+
+      <div class="trend-card">
+        <p>#Programming</p>
+      </div>
+
+      <div class="trend-card">
+        <p>#Supabase</p>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+  <!-- JS FILES -->
+  <script src="js/supabase.js"></script>
+  <script src="js/posts.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
