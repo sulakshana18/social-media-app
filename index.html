@@ -1,135 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SocialConnect</title>
-
-  <!-- CSS -->
-  <link rel="stylesheet" href="css/style.css" />
-
-  <!-- Font Awesome -->
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-
 <body>
-
-  <!-- NAVBAR -->
   <nav class="navbar">
-
-    <div class="logo">
-      <h2>SocialConnect</h2>
-    </div>
-
-    <div class="search-box">
-      <input type="text" placeholder="Search users..." />
-    </div>
-
+    <a class="logo" href="index.html"><h2>SocialConnect</h2></a>
+    <div class="search-box"><input id="searchInput" type="search" placeholder="Search posts"></div>
     <div class="nav-icons">
-      <i class="fa-solid fa-house"></i>
-      <i class="fa-solid fa-message"></i>
-      <i class="fa-solid fa-bell"></i>
-      <i class="fa-solid fa-user"></i>
+      <a data-nav href="index.html" aria-label="Home"><i class="fa-solid fa-house"></i></a>
+      <a data-nav href="explore.html" aria-label="Explore"><i class="fa-solid fa-compass"></i></a>
+      <a data-nav href="messages.html" aria-label="Messages"><i class="fa-solid fa-message"></i></a>
+      <a data-nav href="profile.html" aria-label="Profile"><i class="fa-solid fa-user"></i></a>
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
     </div>
-
   </nav>
 
-  <!-- MAIN CONTAINER -->
   <div class="container">
-
-    <!-- LEFT SIDEBAR -->
     <aside class="left-sidebar">
-
-      <ul>
-        <li><i class="fa-solid fa-house"></i> Home</li>
-        <li><i class="fa-solid fa-user-group"></i> Friends</li>
-        <li><i class="fa-solid fa-video"></i> Reels</li>
-        <li><i class="fa-solid fa-store"></i> Marketplace</li>
-        <li><i class="fa-solid fa-gear"></i> Settings</li>
+      <div class="sidebar-profile">
+        <img data-user-avatar src="assets/avatars/user.svg" alt="Profile avatar">
+        <div>
+          <h3 data-user-name>SocialConnect User</h3>
+          <p data-user-username>@user</p>
+        </div>
+      </div>
+      <ul class="sidebar-menu">
+        <li><a data-nav href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a data-nav href="explore.html"><i class="fa-solid fa-compass"></i> Explore</a></li>
+        <li><a data-nav href="post.html"><i class="fa-solid fa-square-plus"></i> New Post</a></li>
+        <li><a data-nav href="messages.html"><i class="fa-solid fa-message"></i> Messages</a></li>
+        <li><a data-nav href="profile.html"><i class="fa-solid fa-user"></i> Profile</a></li>
+        <li><button id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button></li>
       </ul>
-
     </aside>
 
-    <!-- FEED SECTION -->
     <main class="feed">
-
-      <!-- CREATE POST -->
-      <div class="create-post">
-
-        <textarea
-          placeholder="What's on your mind?"
-          id="postInput"></textarea>
-
-        <button id="postBtn">Post</button>
-
-      </div>
-
-      <!-- POSTS CONTAINER -->
-      <div id="postsContainer">
-
-        <!-- SAMPLE POST -->
-        <div class="post-card">
-
-          <div class="post-header">
-            <img src="assets/avatars/user.png" alt="user">
-
-            <div>
-              <h4>John Doe</h4>
-              <p>2 mins ago</p>
-            </div>
+      <section class="create-post">
+        <form class="composer" data-post-form>
+          <textarea id="postInput" placeholder="What do you want to share?"></textarea>
+          <div class="composer-actions">
+            <input type="file" accept="image/*">
+            <button class="btn primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Post</button>
           </div>
-
-          <div class="post-content">
-            <p>Hello everyone 👋</p>
-
-            <img src="assets/images/post1.jpg" alt="post image">
-          </div>
-
-          <div class="post-actions">
-            <button><i class="fa-solid fa-heart"></i> Like</button>
-
-            <button><i class="fa-solid fa-comment"></i> Comment</button>
-
-            <button><i class="fa-solid fa-share"></i> Share</button>
-          </div>
-
-        </div>
-
-      </div>
-
+        </form>
+      </section>
+      <section id="postsContainer" class="feed"></section>
     </main>
 
-    <!-- RIGHT SIDEBAR -->
     <aside class="right-sidebar">
-
       <h3>Trending</h3>
-
-      <div class="trend-card">
-        <p>#Technology</p>
-      </div>
-
-      <div class="trend-card">
-        <p>#Programming</p>
-      </div>
-
-      <div class="trend-card">
-        <p>#Supabase</p>
-      </div>
-
+      <div class="trend-card">#WebDesign</div>
+      <div class="trend-card">#CampusLife</div>
+      <div class="trend-card">#JavaScript</div>
     </aside>
-
   </div>
 
-  <!-- SUPABASE -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-
-  <!-- JS FILES -->
   <script src="js/supabase.js"></script>
-  <script src="js/posts.js"></script>
   <script src="js/app.js"></script>
-
+  <script src="js/posts.js"></script>
 </body>
 </html>

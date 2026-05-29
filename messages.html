@@ -1,234 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Messages - SocialConnect</title>
-
-  <!-- CSS -->
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/messages.css">
-
-  <!-- Font Awesome -->
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-
 <body>
-
-  <!-- NAVBAR -->
   <nav class="navbar">
-
-    <div class="logo">
-      <h2>SocialConnect</h2>
-    </div>
-
-    <div class="search-box">
-      <input
-        type="text"
-        placeholder="Search messages..."
-        id="messageSearch">
-    </div>
-
+    <a class="logo" href="index.html"><h2>SocialConnect</h2></a>
+    <div class="search-box"><input id="searchInput" type="search" placeholder="Search messages"></div>
     <div class="nav-icons">
-
-      <a href="index.html">
-        <i class="fa-solid fa-house"></i>
-      </a>
-
-      <a href="explore.html">
-        <i class="fa-solid fa-compass"></i>
-      </a>
-
-      <a href="profile.html">
-        <i class="fa-solid fa-user"></i>
-      </a>
-
+      <a data-nav href="index.html" aria-label="Home"><i class="fa-solid fa-house"></i></a>
+      <a data-nav href="explore.html" aria-label="Explore"><i class="fa-solid fa-compass"></i></a>
+      <a data-nav href="messages.html" aria-label="Messages"><i class="fa-solid fa-message"></i></a>
+      <a data-nav href="profile.html" aria-label="Profile"><i class="fa-solid fa-user"></i></a>
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
     </div>
-
   </nav>
 
-  <!-- MAIN CHAT CONTAINER -->
-  <div class="messages-container">
-
-    <!-- LEFT SIDEBAR -->
+  <main class="messages-container">
     <aside class="chat-sidebar">
-
-      <div class="chat-header">
-        <h3>Messages</h3>
-
-        <button class="new-chat-btn">
-          <i class="fa-solid fa-pen"></i>
-        </button>
+      <div class="chat-contact">
+        <img src="assets/avatars/user.svg" alt="Aarav">
+        <div><h3>Aarav Sharma</h3><p class="muted">Online</p></div>
       </div>
-
-      <!-- SEARCH USER -->
-      <div class="chat-search">
-
-        <input
-          type="text"
-          placeholder="Search users...">
-
+      <div class="chat-contact">
+        <img src="assets/avatars/user.svg" alt="Maya">
+        <div><h3>Maya Rao</h3><p class="muted">Shared a post</p></div>
       </div>
-
-      <!-- CHAT LIST -->
-      <div class="chat-list">
-
-        <!-- CHAT ITEM -->
-        <div class="chat-item active">
-
-          <img
-            src="assets/avatars/user1.jpg"
-            alt="user">
-
-          <div class="chat-details">
-            <h4>John Doe</h4>
-            <p>Hey! How are you?</p>
-          </div>
-
-          <span class="chat-time">2m</span>
-
-        </div>
-
-        <!-- CHAT ITEM -->
-        <div class="chat-item">
-
-          <img
-            src="assets/avatars/user2.jpg"
-            alt="user">
-
-          <div class="chat-details">
-            <h4>Sarah Smith</h4>
-            <p>Let's meet tomorrow.</p>
-          </div>
-
-          <span class="chat-time">10m</span>
-
-        </div>
-
-        <!-- CHAT ITEM -->
-        <div class="chat-item">
-
-          <img
-            src="assets/avatars/user3.jpg"
-            alt="user">
-
-          <div class="chat-details">
-            <h4>Michael</h4>
-            <p>Check your notifications.</p>
-          </div>
-
-          <span class="chat-time">1h</span>
-
-        </div>
-
-      </div>
-
     </aside>
 
-    <!-- CHAT AREA -->
-    <main class="chat-main">
-
-      <!-- CHAT TOP -->
-      <div class="chat-top">
-
+    <section class="chat-panel">
+      <header class="chat-top">
         <div class="chat-user-info">
-
-          <img
-            src="assets/avatars/user1.jpg"
-            alt="user">
-
-          <div>
-            <h4>John Doe</h4>
-            <p class="online-status">Online</p>
-          </div>
-
+          <img src="assets/avatars/user.svg" alt="Aarav">
         </div>
+        <div><h2>Aarav Sharma</h2><p class="muted">Active now</p></div>
+      </header>
 
-        <div class="chat-actions">
+      <div id="chatMessages" class="chat-messages"></div>
 
-          <button>
-            <i class="fa-solid fa-phone"></i>
-          </button>
+      <form id="messageForm" class="chat-input-area">
+        <input id="messageInput" type="text" placeholder="Type a message" autocomplete="off">
+        <button class="btn primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Send</button>
+      </form>
+    </section>
+  </main>
 
-          <button>
-            <i class="fa-solid fa-video"></i>
-          </button>
-
-          <button>
-            <i class="fa-solid fa-circle-info"></i>
-          </button>
-
-        </div>
-
-      </div>
-
-      <!-- CHAT MESSAGES -->
-      <div class="chat-messages" id="chatMessages">
-
-        <!-- RECEIVED MESSAGE -->
-        <div class="message received">
-
-          <p>Hello 👋</p>
-
-          <span>10:00 AM</span>
-
-        </div>
-
-        <!-- SENT MESSAGE -->
-        <div class="message sent">
-
-          <p>Hey! How are you?</p>
-
-          <span>10:01 AM</span>
-
-        </div>
-
-        <!-- RECEIVED MESSAGE -->
-        <div class="message received">
-
-          <p>I'm doing great. Working on my social media app 🚀</p>
-
-          <span>10:02 AM</span>
-
-        </div>
-
-      </div>
-
-      <!-- MESSAGE INPUT -->
-      <div class="chat-input-area">
-
-        <button class="emoji-btn">
-          <i class="fa-regular fa-face-smile"></i>
-        </button>
-
-        <input
-          type="text"
-          id="messageInput"
-          placeholder="Type a message...">
-
-        <button class="attach-btn">
-          <i class="fa-solid fa-paperclip"></i>
-        </button>
-
-        <button class="send-btn" id="sendBtn">
-          <i class="fa-solid fa-paper-plane"></i>
-        </button>
-
-      </div>
-
-    </main>
-
-  </div>
-
-  <!-- SUPABASE -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-
-  <!-- JS -->
   <script src="js/supabase.js"></script>
+  <script src="js/app.js"></script>
   <script src="js/messages.js"></script>
-
 </body>
 </html>

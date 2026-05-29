@@ -1,346 +1,75 @@
-/* =========================================
-   RESPONSIVE CSS
-========================================= */
+@media (max-width: 1050px) {
+  .container {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
 
-/* LARGE DEVICES */
-@media(max-width: 1200px){
+  .right-sidebar {
+    display: none;
+  }
+
+  .explore-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .navbar {
+    grid-template-columns: 1fr;
+    padding: 14px 16px;
+  }
+
+  .nav-icons {
+    justify-content: space-between;
+  }
 
   .container,
-  .profile-container,
-  .explore-container{
-    grid-template-columns: 220px 1fr;
-  }
-
-  .right-sidebar{
-    display: none;
-  }
-
-}
-
-/* TABLETS */
-@media(max-width: 992px){
-
-  /* NAVBAR */
-  .navbar{
-    padding: 15px 20px;
-  }
-
-  .logo h2{
-    font-size: 24px;
-  }
-
-  .search-box{
-    max-width: 300px;
-  }
-
-  /* HOME */
-  .container{
+  .messages-container {
     grid-template-columns: 1fr;
   }
 
-  .left-sidebar{
+  .left-sidebar,
+  .chat-sidebar {
     display: none;
   }
 
-  /* PROFILE */
-  .profile-container{
-    grid-template-columns: 1fr;
-  }
-
-  .profile-sidebar{
-    order: 2;
-  }
-
-  .profile-info{
-    flex-direction: column;
+  .profile-info,
+  .profile-left {
     align-items: flex-start;
-    gap: 20px;
-  }
-
-  /* MESSAGES */
-  .messages-container{
-    grid-template-columns: 1fr;
-  }
-
-  .chat-sidebar{
-    display: none;
-  }
-
-  /* EXPLORE */
-  .explore-container{
-    grid-template-columns: 1fr;
-  }
-
-}
-
-/* MOBILE DEVICES */
-@media(max-width: 768px){
-
-  body{
-    overflow-x: hidden;
-  }
-
-  /* NAVBAR */
-  .navbar{
-    flex-direction: column;
-    gap: 15px;
-    padding: 18px;
-  }
-
-  .search-box{
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-  }
-
-  .search-box input{
-    padding: 12px 15px;
-    font-size: 14px;
-  }
-
-  .nav-icons{
-    width: 100%;
-    justify-content: space-around;
-  }
-
-  .nav-icons i{
-    font-size: 18px;
-  }
-
-  /* POSTS */
-  .post-card,
-  .create-post,
-  .create-post-box{
-    padding: 18px;
-  }
-
-  .post-content img{
-    max-height: 350px;
-  }
-
-  .post-actions{
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  /* PROFILE HEADER */
-  .cover-photo{
-    height: 220px;
-  }
-
-  .profile-avatar{
-    width: 120px;
-    height: 120px;
-    margin-top: -60px;
-  }
-
-  .profile-details h2{
-    font-size: 28px;
-  }
-
-  .profile-stats{
-    flex-wrap: wrap;
-    gap: 15px;
-  }
-
-  .profile-actions{
-    width: 100%;
-    flex-wrap: wrap;
-  }
-
-  .profile-actions button{
-    flex: 1;
-  }
-
-  /* MESSAGES */
-  .chat-top{
-    padding: 15px;
-  }
-
-  .chat-user-info img{
-    width: 45px;
-    height: 45px;
-  }
-
-  .chat-messages{
-    padding: 15px;
-  }
-
-  .message{
-    max-width: 85%;
-    font-size: 14px;
-  }
-
-  .chat-input-area{
-    padding: 12px;
-  }
-
-  .chat-input-area input{
-    font-size: 14px;
-  }
-
-  /* EXPLORE GRID */
-  .posts-grid{
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-
-}
-
-/* SMALL MOBILE */
-@media(max-width: 500px){
-
-  /* LOGO */
-  .logo h2{
-    font-size: 22px;
-  }
-
-  /* HOME */
-  .container{
-    padding: 0 10px;
-  }
-
-  .post-card,
-  .create-post,
-  .create-post-box{
-    padding: 15px;
-  }
-
-  .post-header img,
-  .post-header-card img{
-    width: 45px;
-    height: 45px;
-  }
-
-  .post-content p{
-    font-size: 14px;
-  }
-
-  .post-actions{
-    flex-direction: column;
-    align-items: center;
-  }
-
-  /* PROFILE */
-  .profile-container{
-    padding: 0 10px 20px;
-  }
-
-  .profile-info{
-    padding: 20px 15px;
-  }
-
-  .profile-left{
-    width: 100%;
-    align-items: center;
-    text-align: center;
-  }
-
-  .profile-details{
-    width: 100%;
-  }
-
-  .profile-avatar{
-    width: 100px;
-    height: 100px;
-  }
-
-  .profile-details h2{
-    font-size: 24px;
-  }
-
-  .bio{
-    font-size: 14px;
-  }
-
-  .friends-grid{
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  /* CHAT */
-  .message{
-    max-width: 95%;
-    padding: 12px 15px;
-  }
-
-  .chat-input-area{
-    gap: 8px;
-  }
-
-  .emoji-btn,
-  .attach-btn,
-  .send-btn{
-    width: 40px;
-    height: 40px;
-  }
-
-  /* EXPLORE */
-  .posts-grid{
-    grid-template-columns: 1fr;
-  }
-
-  /* AUTH PAGES */
-  .auth-container{
     flex-direction: column;
   }
 
-  .auth-left{
-    padding: 30px 20px;
-    text-align: center;
+  .profile-actions {
+    width: 100%;
+    flex-wrap: wrap;
   }
-
-  .auth-left h1{
-    font-size: 30px;
-  }
-
-  .auth-left p{
-    font-size: 14px;
-  }
-
-  .auth-right{
-    padding: 20px;
-  }
-
-  .login-box h2,
-  .register-box h2{
-    font-size: 24px;
-  }
-
-  .input-box{
-    padding: 12px;
-  }
-
 }
 
-/* EXTRA SMALL DEVICES */
-@media(max-width: 360px){
-
-  .logo h2{
-    font-size: 20px;
+@media (max-width: 560px) {
+  .container,
+  .profile-container,
+  .explore-container,
+  .messages-container {
+    width: min(100% - 20px, 1180px);
+    margin: 14px auto;
   }
 
-  .nav-icons i{
-    font-size: 16px;
+  .post-actions,
+  .composer-actions {
+    flex-wrap: wrap;
   }
 
-  .profile-details h2{
-    font-size: 22px;
+  .profile-stats,
+  .explore-grid {
+    grid-template-columns: 1fr;
   }
 
-  .profile-stats h3{
-    font-size: 18px;
+  .profile-cover {
+    height: 190px;
   }
 
-  .post-actions button{
-    font-size: 13px;
+  .profile-avatar {
+    width: 104px;
+    height: 104px;
+    margin-top: -52px;
   }
-
-  .chat-user-info h4{
-    font-size: 14px;
-  }
-
-  .message{
-    font-size: 13px;
-  }
-
 }

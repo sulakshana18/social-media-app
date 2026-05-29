@@ -1,323 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Profile - SocialConnect</title>
-
-  <!-- CSS -->
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/profile.css">
-
-  <!-- Font Awesome -->
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-
 <body>
-
-  <!-- NAVBAR -->
   <nav class="navbar">
-
-    <div class="logo">
-      <h2>SocialConnect</h2>
-    </div>
-
-    <div class="search-box">
-      <input
-        type="text"
-        placeholder="Search users...">
-    </div>
-
+    <a class="logo" href="index.html"><h2>SocialConnect</h2></a>
+    <div class="search-box"><input id="searchInput" type="search" placeholder="Search profile posts"></div>
     <div class="nav-icons">
-
-      <a href="index.html">
-        <i class="fa-solid fa-house"></i>
-      </a>
-
-      <a href="explore.html">
-        <i class="fa-solid fa-compass"></i>
-      </a>
-
-      <a href="messages.html">
-        <i class="fa-solid fa-message"></i>
-      </a>
-
+      <a data-nav href="index.html" aria-label="Home"><i class="fa-solid fa-house"></i></a>
+      <a data-nav href="explore.html" aria-label="Explore"><i class="fa-solid fa-compass"></i></a>
+      <a data-nav href="messages.html" aria-label="Messages"><i class="fa-solid fa-message"></i></a>
+      <a data-nav href="profile.html" aria-label="Profile"><i class="fa-solid fa-user"></i></a>
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
     </div>
-
   </nav>
 
-  <!-- PROFILE HEADER -->
-  <section class="profile-header">
-
-    <!-- COVER PHOTO -->
-    <div class="cover-photo">
-
-      <img
-        src="assets/images/cover.jpg"
-        alt="cover">
-
-      <button class="edit-cover-btn">
-        <i class="fa-solid fa-camera"></i>
-        Edit Cover
-      </button>
-
-    </div>
-
-    <!-- PROFILE INFO -->
-    <div class="profile-info">
-
-      <div class="profile-left">
-
-        <img
-          src="assets/avatars/user.png"
-          alt="profile"
-          class="profile-avatar">
-
-        <div class="profile-details">
-
-          <h2>John Doe</h2>
-
-          <p>@johndoe</p>
-
-          <p class="bio">
-            Full Stack Developer 🚀 | JavaScript |
-            Supabase | UI/UX Enthusiast
-          </p>
-
-          <!-- FOLLOW STATS -->
-          <div class="profile-stats">
-
-            <div>
-              <h3>120</h3>
-              <span>Posts</span>
-            </div>
-
-            <div>
-              <h3>15K</h3>
-              <span>Followers</span>
-            </div>
-
-            <div>
-              <h3>890</h3>
-              <span>Following</span>
-            </div>
-
+  <main class="profile-container">
+    <section class="profile-header">
+      <img class="profile-cover" src="assets/images/cover.jpg" alt="Profile cover">
+      <div class="profile-info">
+        <div class="profile-left">
+          <img class="profile-avatar" data-user-avatar src="assets/avatars/user.svg" alt="Profile avatar">
+          <div class="profile-details">
+            <h2 data-user-name>SocialConnect User</h2>
+            <p class="muted" data-user-username>@user</p>
+            <p data-user-bio>No bio yet.</p>
           </div>
-
         </div>
-
+        <div class="profile-actions">
+          <a class="btn" href="post.html"><i class="fa-solid fa-square-plus"></i> New Post</a>
+          <button id="logoutBtn" class="btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </div>
       </div>
+    </section>
 
-      <!-- PROFILE ACTIONS -->
-      <div class="profile-actions">
+    <section class="profile-stats">
+      <div class="card"><h3 id="postCount">0</h3><p class="muted">Posts</p></div>
+      <div class="card"><h3>248</h3><p class="muted">Followers</p></div>
+      <div class="card"><h3>180</h3><p class="muted">Following</p></div>
+    </section>
 
-        <button class="follow-btn">
-          Follow
-        </button>
+    <section class="card">
+      <h3>Edit profile</h3>
+      <form id="profileForm" class="composer">
+        <input class="field" id="profileName" placeholder="Full name">
+        <input class="field" id="profileUsername" placeholder="Username">
+        <textarea id="profileBio" placeholder="Bio"></textarea>
+        <button class="btn primary" type="submit">Save profile</button>
+      </form>
+    </section>
 
-        <button class="message-btn">
-          Message
-        </button>
+    <section id="postsContainer" class="feed"></section>
+  </main>
 
-        <button class="edit-btn">
-          Edit Profile
-        </button>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- MAIN PROFILE CONTENT -->
-  <div class="profile-container">
-
-    <!-- LEFT SIDEBAR -->
-    <aside class="profile-sidebar">
-
-      <div class="about-card">
-
-        <h3>About</h3>
-
-        <p>
-          Passionate web developer building modern
-          full-stack applications.
-        </p>
-
-        <ul>
-
-          <li>
-            <i class="fa-solid fa-location-dot"></i>
-            India
-          </li>
-
-          <li>
-            <i class="fa-solid fa-briefcase"></i>
-            Software Developer
-          </li>
-
-          <li>
-            <i class="fa-solid fa-graduation-cap"></i>
-            Computer Science
-          </li>
-
-          <li>
-            <i class="fa-solid fa-link"></i>
-            www.socialconnect.com
-          </li>
-
-        </ul>
-
-      </div>
-
-      <!-- FRIENDS -->
-      <div class="friends-card">
-
-        <h3>Friends</h3>
-
-        <div class="friends-grid">
-
-          <img src="assets/avatars/user1.jpg" alt="friend">
-          <img src="assets/avatars/user2.jpg" alt="friend">
-          <img src="assets/avatars/user3.jpg" alt="friend">
-          <img src="assets/avatars/user4.jpg" alt="friend">
-          <img src="assets/avatars/user5.jpg" alt="friend">
-          <img src="assets/avatars/user6.jpg" alt="friend">
-
-        </div>
-
-      </div>
-
-    </aside>
-
-    <!-- POSTS SECTION -->
-    <main class="profile-posts">
-
-      <!-- CREATE POST -->
-      <div class="create-post-box">
-
-        <textarea
-          placeholder="Share something..."
-          id="postInput"></textarea>
-
-        <button id="postBtn">
-          Post
-        </button>
-
-      </div>
-
-      <!-- POST CARD -->
-      <div class="post-card">
-
-        <!-- POST HEADER -->
-        <div class="post-header-card">
-
-          <img
-            src="assets/avatars/user.png"
-            alt="user">
-
-          <div>
-            <h4>John Doe</h4>
-            <p>2 hours ago</p>
-          </div>
-
-        </div>
-
-        <!-- POST CONTENT -->
-        <div class="post-content">
-
-          <p>
-            Building my social media app using
-            Supabase 🚀
-          </p>
-
-          <img
-            src="assets/images/post1.jpg"
-            alt="post image">
-
-        </div>
-
-        <!-- POST ACTIONS -->
-        <div class="post-actions">
-
-          <button>
-            <i class="fa-solid fa-heart"></i>
-            Like
-          </button>
-
-          <button>
-            <i class="fa-solid fa-comment"></i>
-            Comment
-          </button>
-
-          <button>
-            <i class="fa-solid fa-share"></i>
-            Share
-          </button>
-
-        </div>
-
-      </div>
-
-      <!-- SECOND POST -->
-      <div class="post-card">
-
-        <div class="post-header-card">
-
-          <img
-            src="assets/avatars/user.png"
-            alt="user">
-
-          <div>
-            <h4>John Doe</h4>
-            <p>Yesterday</p>
-          </div>
-
-        </div>
-
-        <div class="post-content">
-
-          <p>
-            Learning realtime databases and authentication.
-          </p>
-
-        </div>
-
-        <div class="post-actions">
-
-          <button>
-            <i class="fa-solid fa-heart"></i>
-            Like
-          </button>
-
-          <button>
-            <i class="fa-solid fa-comment"></i>
-            Comment
-          </button>
-
-          <button>
-            <i class="fa-solid fa-share"></i>
-            Share
-          </button>
-
-        </div>
-
-      </div>
-
-    </main>
-
-  </div>
-
-  <!-- SUPABASE -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-
-  <!-- JS -->
   <script src="js/supabase.js"></script>
+  <script src="js/app.js"></script>
   <script src="js/profile.js"></script>
   <script src="js/posts.js"></script>
-
 </body>
 </html>

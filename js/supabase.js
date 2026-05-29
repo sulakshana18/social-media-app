@@ -1,479 +1,220 @@
-// =========================================
-// SUPABASE CONFIGURATION
-// =========================================
-
-// Import Supabase Client
 const SUPABASE_URL = "YOUR_SUPABASE_URL";
 const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const hasSupabaseKeys =
+  SUPABASE_URL.startsWith("http") &&
+  SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY" &&
+  window.supabase;
 
-// Create Supabase Client
-const supabaseClient = supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
+const supabaseClient = hasSupabaseKeys
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
 
-// =========================================
-// TEST CONNECTION
-// =========================================
+const STORAGE_KEY = "socialconnect:data";
+const SESSION_KEY = "socialconnect:session";
 
-async function testConnection() {
+const demoAvatar = "assets/avatars/user.svg";
 
-  try {
+function readStore() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) return JSON.parse(saved);
 
-    const { data, error } = await supabaseClient
-      .from("users")
-      .select("*")
-      .limit(1);
+  const seed = {
+    users: [
+      {
+        id: "demo-user",
+        full_name: "Aarav Sharma",
+        username: "aarav",
+        email: "demo@socialconnect.app",
+        password: "password123",
+        avatar_url: demoAvatar,
+        bio: "Frontend learner, coffee fan, and weekend photographer."
+      }
+    ],
+    posts: [
+      {
+        id: crypto.randomUUID(),
+        user_id: "demo-user",
+        content: "Welcome to SocialConnect. Create a post, like updates, edit your profile, and try the chat.",
+        image_url: "assets/images/cover.jpg",
+        likes: 12,
+        created_at: new Date(Date.now() - 1000 * 60 * 18).toISOString()
+      }
+    ],
+    messages: [
+      {
+        id: crypto.randomUUID(),
+        from: "demo-user",
+        text: "Hey, the feed is working now.",
+        created_at: new Date(Date.now() - 1000 * 60 * 7).toISOString()
+      },
+      {
+        id: crypto.randomUUID(),
+        from: "me",
+        text: "Nice. I will test posting and profile edits.",
+        created_at: new Date(Date.now() - 1000 * 60 * 5).toISOString()
+      }
+    ]
+  };
 
-    if (error) {
-
-      console.error("Supabase Error:", error.message);
-
-    } else {
-
-      console.log("✅ Supabase Connected Successfully");
-      console.log(data);
-
-    }
-
-  } catch (err) {
-
-    console.error("Connection Failed:", err.message);
-
-  }
-
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+  localStorage.setItem(SESSION_KEY, "demo-user");
+  return seed;
 }
 
-// Run Test
-testConnection();
-
-
-// =========================================
-// AUTH FUNCTIONS
-// =========================================
-
-// REGISTER USER
-async function registerUser(
-  name,
-  username,
-  email,
-  password
-) {
-
-  try {
-
-    // CREATE AUTH USER
-    const { data, error } = await supabaseClient.auth.signUp({
-
-      email: email,
-      password: password,
-
-    });
-
-    if (error) {
-
-      alert(error.message);
-      return;
-
-    }
-
-    // INSERT USER DATA INTO TABLE
-    const user = data.user;
-
-    const { error: profileError } = await supabaseClient
-      .from("users")
-      .insert([{
-
-        id: user.id,
-        full_name: name,
-        username: username,
-        email: email,
-        avatar_url: "assets/avatars/user.png",
-        bio: "",
-
-      }]);
-
-    if (profileError) {
-
-      console.error(profileError.message);
-
-    }
-
-    alert("✅ Registration Successful");
-
-    // Redirect
-    window.location.href = "login.html";
-
-  } catch (err) {
-
-    console.error(err.message);
-
-  }
-
+function writeStore(store) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
 }
 
+function getSessionId() {
+  return localStorage.getItem(SESSION_KEY);
+}
 
-// =========================================
-// LOGIN USER
-// =========================================
+async function registerUser(name, username, email, password) {
+  const store = readStore();
+  const exists = store.users.some(
+    (user) => user.email.toLowerCase() === email.toLowerCase() || user.username === username
+  );
+
+  if (exists) throw new Error("Email or username already exists.");
+
+  const user = {
+    id: crypto.randomUUID(),
+    full_name: name,
+    username,
+    email,
+    password,
+    avatar_url: demoAvatar,
+    bio: "New to SocialConnect."
+  };
+
+  store.users.push(user);
+  writeStore(store);
+  localStorage.setItem(SESSION_KEY, user.id);
+  return user;
+}
 
 async function loginUser(email, password) {
+  const store = readStore();
+  const user = store.users.find(
+    (item) => item.email.toLowerCase() === email.toLowerCase() && item.password === password
+  );
 
-  try {
+  if (!user) throw new Error("Invalid email or password.");
 
-    const { data, error } =
-      await supabaseClient.auth.signInWithPassword({
-
-        email: email,
-        password: password,
-
-      });
-
-    if (error) {
-
-      alert(error.message);
-      return;
-
-    }
-
-    console.log("Logged In:", data);
-
-    alert("✅ Login Successful");
-
-    // Redirect Home
-    window.location.href = "index.html";
-
-  } catch (err) {
-
-    console.error(err.message);
-
-  }
-
+  localStorage.setItem(SESSION_KEY, user.id);
+  return user;
 }
-
-
-// =========================================
-// LOGOUT USER
-// =========================================
 
 async function logoutUser() {
-
-  const { error } =
-    await supabaseClient.auth.signOut();
-
-  if (error) {
-
-    console.error(error.message);
-
-  } else {
-
-    alert("Logged Out");
-
-    window.location.href = "login.html";
-
-  }
-
+  localStorage.removeItem(SESSION_KEY);
+  window.location.href = "login.html";
 }
-
-
-// =========================================
-// GET CURRENT USER
-// =========================================
 
 async function getCurrentUser() {
-
-  const {
-
-    data: { user },
-
-  } = await supabaseClient.auth.getUser();
-
-  return user;
-
+  const store = readStore();
+  return store.users.find((user) => user.id === getSessionId()) || null;
 }
-
-
-// =========================================
-// CHECK LOGIN
-// =========================================
 
 async function checkAuth() {
-
+  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  const publicPages = ["login.html", "register.html"];
   const user = await getCurrentUser();
 
-  // If user not logged in
-  if (!user) {
-
+  if (!user && !publicPages.includes(currentPage)) {
     window.location.href = "login.html";
-
   }
 
+  return user;
 }
 
+async function updateProfile(updates) {
+  const store = readStore();
+  const userId = getSessionId();
+  const index = store.users.findIndex((user) => user.id === userId);
+  if (index === -1) throw new Error("Please login first.");
 
-// =========================================
-// CREATE POST
-// =========================================
-
-async function createPost(
-  content,
-  imageUrl = ""
-) {
-
-  try {
-
-    const user = await getCurrentUser();
-
-    if (!user) {
-
-      alert("Please login first");
-      return;
-
-    }
-
-    const { data, error } =
-      await supabaseClient
-        .from("posts")
-        .insert([{
-
-          user_id: user.id,
-          content: content,
-          image_url: imageUrl,
-
-        }]);
-
-    if (error) {
-
-      console.error(error.message);
-
-    } else {
-
-      console.log("Post Created", data);
-
-      alert("✅ Post Published");
-
-    }
-
-  } catch (err) {
-
-    console.error(err.message);
-
-  }
-
+  store.users[index] = { ...store.users[index], ...updates };
+  writeStore(store);
+  return store.users[index];
 }
 
+async function createPost(content, imageUrl = "") {
+  const user = await getCurrentUser();
+  if (!user) throw new Error("Please login first.");
 
-// =========================================
-// GET POSTS
-// =========================================
+  const store = readStore();
+  const post = {
+    id: crypto.randomUUID(),
+    user_id: user.id,
+    content,
+    image_url: imageUrl,
+    likes: 0,
+    created_at: new Date().toISOString()
+  };
+
+  store.posts.unshift(post);
+  writeStore(store);
+  return post;
+}
 
 async function getPosts() {
-
-  try {
-
-    const { data, error } =
-      await supabaseClient
-        .from("posts")
-        .select(`
-          *,
-          users (
-            full_name,
-            username,
-            avatar_url
-          )
-        `)
-        .order("created_at", {
-          ascending: false
-        });
-
-    if (error) {
-
-      console.error(error.message);
-
-    } else {
-
-      console.log("Posts:", data);
-
-      return data;
-
-    }
-
-  } catch (err) {
-
-    console.error(err.message);
-
-  }
-
+  const store = readStore();
+  return store.posts
+    .map((post) => ({
+      ...post,
+      users: store.users.find((user) => user.id === post.user_id)
+    }))
+    .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
 }
-
-
-// =========================================
-// UPLOAD IMAGE
-// =========================================
-
-async function uploadImage(file) {
-
-  try {
-
-    const fileName =
-      `${Date.now()}-${file.name}`;
-
-    const { data, error } =
-      await supabaseClient.storage
-        .from("post-images")
-        .upload(fileName, file);
-
-    if (error) {
-
-      console.error(error.message);
-      return null;
-
-    }
-
-    // GET PUBLIC URL
-    const {
-
-      data: publicUrlData,
-
-    } = supabaseClient.storage
-      .from("post-images")
-      .getPublicUrl(fileName);
-
-    return publicUrlData.publicUrl;
-
-  } catch (err) {
-
-    console.error(err.message);
-
-  }
-
-}
-
-
-// =========================================
-// DELETE POST
-// =========================================
 
 async function deletePost(postId) {
-
-  try {
-
-    const { error } =
-      await supabaseClient
-        .from("posts")
-        .delete()
-        .eq("id", postId);
-
-    if (error) {
-
-      console.error(error.message);
-
-    } else {
-
-      alert("🗑️ Post Deleted");
-
-    }
-
-  } catch (err) {
-
-    console.error(err.message);
-
-  }
-
+  const store = readStore();
+  store.posts = store.posts.filter((post) => post.id !== postId);
+  writeStore(store);
 }
-
-
-// =========================================
-// LIKE POST
-// =========================================
 
 async function likePost(postId) {
-
-  try {
-
-    const user = await getCurrentUser();
-
-    const { error } =
-      await supabaseClient
-        .from("likes")
-        .insert([{
-
-          post_id: postId,
-          user_id: user.id,
-
-        }]);
-
-    if (error) {
-
-      console.error(error.message);
-
-    } else {
-
-      console.log("❤️ Post Liked");
-
-    }
-
-  } catch (err) {
-
-    console.error(err.message);
-
-  }
-
+  const store = readStore();
+  const post = store.posts.find((item) => item.id === postId);
+  if (post) post.likes += 1;
+  writeStore(store);
 }
 
-
-// =========================================
-// REALTIME POSTS
-// =========================================
-
-function listenForPosts() {
-
-  supabaseClient
-    .channel("posts-channel")
-
-    .on(
-      "postgres_changes",
-      {
-
-        event: "*",
-        schema: "public",
-        table: "posts",
-
-      },
-
-      (payload) => {
-
-        console.log(
-          "Realtime Update:",
-          payload
-        );
-
-      }
-
-    )
-
-    .subscribe();
-
+async function uploadImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("Could not read image."));
+    reader.readAsDataURL(file);
+  });
 }
 
+async function getMessages() {
+  return readStore().messages;
+}
 
-// =========================================
-// INIT REALTIME
-// =========================================
+async function sendMessage(text) {
+  const store = readStore();
+  store.messages.push({
+    id: crypto.randomUUID(),
+    from: "me",
+    text,
+    created_at: new Date().toISOString()
+  });
+  writeStore(store);
+}
 
-listenForPosts();
-
-
-// =========================================
-// EXPORT FUNCTIONS
-// =========================================
-
+window.supabaseClient = supabaseClient;
 window.registerUser = registerUser;
 window.loginUser = loginUser;
 window.logoutUser = logoutUser;
+window.getCurrentUser = getCurrentUser;
+window.checkAuth = checkAuth;
+window.updateProfile = updateProfile;
 window.createPost = createPost;
 window.getPosts = getPosts;
-window.likePost = likePost;
 window.deletePost = deletePost;
+window.likePost = likePost;
 window.uploadImage = uploadImage;
-window.checkAuth = checkAuth;
+window.getMessages = getMessages;
+window.sendMessage = sendMessage;

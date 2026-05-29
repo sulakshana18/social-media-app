@@ -1,462 +1,90 @@
-// =========================================
-// POSTS.JS
-// Create, Fetch, Render, Like, Delete Posts
-// =========================================
+const postsContainer = document.getElementById("postsContainer");
 
-// POSTS CONTAINER
-const postsContainer =
-  document.getElementById("postsContainer");
-
-// CREATE POST FORM
-const createPostForm =
-  document.getElementById("createPostForm");
-
-// IMAGE INPUT
-const imageUpload =
-  document.getElementById("imageUpload");
-
-// IMAGE PREVIEW
-const previewImage =
-  document.getElementById("previewImage");
-
-// =========================================
-// IMAGE PREVIEW
-// =========================================
-
-if (imageUpload) {
-
-  imageUpload.addEventListener(
-    "change",
-    (event) => {
-
-      const file = event.target.files[0];
-
-      if (file) {
-
-        const reader = new FileReader();
-
-        reader.onload = function (e) {
-
-          previewImage.src = e.target.result;
-
-          document
-            .getElementById("imagePreview")
-            .style.display = "block";
-
-        };
-
-        reader.readAsDataURL(file);
-
-      }
-
-    }
-
-  );
-
+function formatTime(value) {
+  const minutes = Math.max(1, Math.round((Date.now() - new Date(value)) / 60000));
+  if (minutes < 60) return `${minutes}m ago`;
+  if (minutes < 1440) return `${Math.round(minutes / 60)}h ago`;
+  return `${Math.round(minutes / 1440)}d ago`;
 }
 
+function postCard(post) {
+  const user = post.users || {};
+  const image = post.image_url ? `<img class="post-image" src="${post.image_url}" alt="Post media">` : "";
+  const canDelete = window.currentUser?.id === post.user_id;
 
-// =========================================
-// CREATE POST
-// =========================================
-
-if (createPostForm) {
-
-  createPostForm.addEventListener(
-    "submit",
-    async (e) => {
-
-      e.preventDefault();
-
-      const caption =
-        document
-          .getElementById("caption")
-          .value;
-
-      const file =
-        imageUpload?.files[0];
-
-      try {
-
-        let imageUrl = "";
-
-        // Upload Image
-        if (file) {
-
-          imageUrl =
-            await uploadImage(file);
-
-        }
-
-        // Create Post
-        await createPost(
-          caption,
-          imageUrl
-        );
-
-        alert("✅ Post Published");
-
-        // Reset Form
-        createPostForm.reset();
-
-        if (previewImage) {
-
-          previewImage.src = "";
-
-          document
-            .getElementById("imagePreview")
-            .style.display = "none";
-
-        }
-
-        // Reload Posts
-        loadPosts();
-
-      } catch (err) {
-
-        console.error(err.message);
-
-      }
-
-    }
-
-  );
-
+  return `
+    <article class="post-card" data-post-card>
+      <header class="post-header">
+        <img src="${user.avatar_url || "assets/avatars/user.svg"}" alt="${user.full_name || "User"}">
+        <div>
+          <h4>${user.full_name || "SocialConnect User"}</h4>
+          <p>@${user.username || "user"} · ${formatTime(post.created_at)}</p>
+        </div>
+        ${canDelete ? `<button class="icon-btn" data-delete-post="${post.id}" aria-label="Delete post"><i class="fa-solid fa-trash"></i></button>` : ""}
+      </header>
+      <div class="post-content">
+        <p>${post.content}</p>
+        ${image}
+      </div>
+      <footer class="post-actions">
+        <button data-like-post="${post.id}"><i class="fa-regular fa-heart"></i> ${post.likes || 0}</button>
+        <button><i class="fa-regular fa-comment"></i> Comment</button>
+        <button><i class="fa-solid fa-share"></i> Share</button>
+      </footer>
+    </article>
+  `;
 }
-
-
-// =========================================
-// LOAD POSTS
-// =========================================
 
 async function loadPosts() {
-
   if (!postsContainer) return;
+  const posts = await getPosts();
+  postsContainer.innerHTML = posts.length
+    ? posts.map(postCard).join("")
+    : `<div class="empty-state"><h3>No posts yet</h3><p>Start the conversation with your first post.</p></div>`;
+}
 
-  try {
+async function setupComposer() {
+  const forms = document.querySelectorAll("[data-post-form]");
 
-    const posts = await getPosts();
+  forms.forEach((form) => {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const textarea = form.querySelector("textarea");
+      const fileInput = form.querySelector('input[type="file"]');
+      const content = textarea.value.trim();
+      const file = fileInput?.files?.[0];
 
-    postsContainer.innerHTML = "";
+      if (!content && !file) return;
 
-    if (!posts || posts.length === 0) {
-
-      postsContainer.innerHTML = `
-
-        <div class="empty-posts">
-
-          <h3>No Posts Yet</h3>
-
-          <p>Create your first post 🚀</p>
-
-        </div>
-
-      `;
-
-      return;
-
-    }
-
-    // LOOP POSTS
-    posts.forEach((post) => {
-
-      const postCard =
-        createPostCard(post);
-
-      postsContainer.appendChild(
-        postCard
-      );
-
+      const imageUrl = file ? await uploadImage(file) : "";
+      await createPost(content || "Shared a new photo.", imageUrl);
+      form.reset();
+      await loadPosts();
+      window.showToast?.("Post published");
     });
-
-  } catch (err) {
-
-    console.error(err.message);
-
-  }
-
+  });
 }
 
-
-// =========================================
-// CREATE POST CARD
-// =========================================
-
-function createPostCard(post) {
-
-  const div = document.createElement("div");
-
-  div.classList.add("post-card");
-
-  div.innerHTML = `
-
-    <!-- POST HEADER -->
-    <div class="post-header">
-
-      <div class="post-user">
-
-        <img
-          src="${
-            post.users?.avatar_url ||
-            'assets/avatars/user.png'
-          }"
-          alt="user">
-
-        <div>
-
-          <h4>
-            ${
-              post.users?.full_name ||
-              "Unknown User"
-            }
-          </h4>
-
-          <p>
-            @${post.users?.username || "user"}
-          </p>
-
-        </div>
-
-      </div>
-
-      <button
-        class="delete-post-btn"
-        onclick="handleDelete('${post.id}')">
-
-        <i class="fa-solid fa-trash"></i>
-
-      </button>
-
-    </div>
-
-    <!-- POST CONTENT -->
-    <div class="post-content">
-
-      <p>${post.content}</p>
-
-      ${
-        post.image_url
-          ? `
-          <img
-            src="${post.image_url}"
-            alt="post image"
-            class="post-image">
-        `
-          : ""
-      }
-
-    </div>
-
-    <!-- POST ACTIONS -->
-    <div class="post-actions">
-
-      <button
-        onclick="handleLike('${post.id}')">
-
-        <i class="fa-regular fa-heart"></i>
-
-        Like
-
-      </button>
-
-      <button>
-
-        <i class="fa-regular fa-comment"></i>
-
-        Comment
-
-      </button>
-
-      <button>
-
-        <i class="fa-solid fa-share"></i>
-
-        Share
-
-      </button>
-
-    </div>
-
-  `;
-
-  return div;
-
-}
-
-
-// =========================================
-// DELETE POST
-// =========================================
-
-async function handleDelete(postId) {
-
-  const confirmDelete =
-    confirm(
-      "Delete this post?"
-    );
-
-  if (!confirmDelete) return;
-
-  try {
-
-    await deletePost(postId);
-
-    alert("🗑️ Post Deleted");
-
-    loadPosts();
-
-  } catch (err) {
-
-    console.error(err.message);
-
-  }
-
-}
-
-
-// =========================================
-// LIKE POST
-// =========================================
-
-async function handleLike(postId) {
-
-  try {
-
-    await likePost(postId);
-
-    alert("❤️ Post Liked");
-
-  } catch (err) {
-
-    console.error(err.message);
-
-  }
-
-}
-
-
-// =========================================
-// REALTIME POSTS
-// =========================================
-
-function realtimePosts() {
-
-  supabaseClient
-    .channel("realtime-posts")
-
-    .on(
-      "postgres_changes",
-      {
-
-        event: "*",
-        schema: "public",
-        table: "posts",
-
-      },
-
-      () => {
-
-        loadPosts();
-
-      }
-
-    )
-
-    .subscribe();
-
-}
-
-
-// =========================================
-// INIT POSTS
-// =========================================
-
-document.addEventListener(
-  "DOMContentLoaded",
-  async () => {
-
-    // Check Login
-    if (
-      typeof checkAuth === "function"
-    ) {
-
-      await checkAuth();
-
+function setupPostActions() {
+  document.addEventListener("click", async (event) => {
+    const likeButton = event.target.closest("[data-like-post]");
+    const deleteButton = event.target.closest("[data-delete-post]");
+
+    if (likeButton) {
+      await likePost(likeButton.dataset.likePost);
+      await loadPosts();
     }
 
-    // Load Posts
-    loadPosts();
-
-    // Realtime
-    realtimePosts();
-
-  }
-
-);
-
-
-// =========================================
-// SEARCH POSTS
-// =========================================
-
-const searchInput =
-  document.getElementById("searchInput");
-
-if (searchInput) {
-
-  searchInput.addEventListener(
-    "keyup",
-    () => {
-
-      const value =
-        searchInput.value.toLowerCase();
-
-      const cards =
-        document.querySelectorAll(
-          ".post-card"
-        );
-
-      cards.forEach((card) => {
-
-        const text =
-          card.innerText.toLowerCase();
-
-        if (text.includes(value)) {
-
-          card.style.display = "block";
-
-        } else {
-
-          card.style.display = "none";
-
-        }
-
-      });
-
+    if (deleteButton && confirm("Delete this post?")) {
+      await deletePost(deleteButton.dataset.deletePost);
+      await loadPosts();
     }
-
-  );
-
+  });
 }
 
-
-// =========================================
-// LOGOUT BUTTON
-// =========================================
-
-const logoutBtn =
-  document.getElementById("logoutBtn");
-
-if (logoutBtn) {
-
-  logoutBtn.addEventListener(
-    "click",
-    async () => {
-
-      await logoutUser();
-
-    }
-
-  );
-
-}
+document.addEventListener("DOMContentLoaded", async () => {
+  window.currentUser = await checkAuth();
+  await setupComposer();
+  setupPostActions();
+  await loadPosts();
+});

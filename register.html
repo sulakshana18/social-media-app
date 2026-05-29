@@ -1,206 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Register - SocialConnect</title>
-
-  <!-- CSS -->
   <link rel="stylesheet" href="css/auth.css">
-
-  <!-- Font Awesome -->
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-
 <body>
-
-  <div class="auth-container">
-
-    <!-- LEFT SIDE -->
-    <div class="auth-left">
-
+  <main class="auth-container">
+    <section class="auth-left">
       <h1>SocialConnect</h1>
+      <p>Create your account and start posting, chatting, and discovering community updates.</p>
+      <img src="assets/images/register.png" alt="Register illustration">
+    </section>
 
-      <p>
-        Create an account and connect with friends,
-        share moments, and chat in realtime.
-      </p>
-
-      <img
-        src="assets/images/register.png"
-        alt="register image">
-
-    </div>
-
-    <!-- RIGHT SIDE -->
-    <div class="auth-right">
-
+    <section class="auth-right">
       <div class="register-box">
+        <h2>Create account</h2>
+        <p>Join the SocialConnect community.</p>
+        <p data-auth-message></p>
 
-        <h2>Create Account 🚀</h2>
-
-        <p>Join the SocialConnect community</p>
-
-        <!-- REGISTER FORM -->
         <form id="registerForm">
-
-          <!-- FULL NAME -->
           <div class="input-group">
-
-            <label>Full Name</label>
-
-            <div class="input-box">
-
-              <i class="fa-solid fa-user"></i>
-
-              <input
-                type="text"
-                id="fullName"
-                placeholder="Enter full name"
-                required>
-
-            </div>
-
+            <label for="fullName">Full name</label>
+            <div class="input-box"><i class="fa-solid fa-user"></i><input type="text" id="fullName" required></div>
           </div>
 
-          <!-- USERNAME -->
           <div class="input-group">
-
-            <label>Username</label>
-
-            <div class="input-box">
-
-              <i class="fa-solid fa-at"></i>
-
-              <input
-                type="text"
-                id="username"
-                placeholder="Choose username"
-                required>
-
-            </div>
-
+            <label for="username">Username</label>
+            <div class="input-box"><i class="fa-solid fa-at"></i><input type="text" id="username" required></div>
           </div>
 
-          <!-- EMAIL -->
           <div class="input-group">
-
-            <label>Email</label>
-
-            <div class="input-box">
-
-              <i class="fa-solid fa-envelope"></i>
-
-              <input
-                type="email"
-                id="email"
-                placeholder="Enter email"
-                required>
-
-            </div>
-
+            <label for="email">Email</label>
+            <div class="input-box"><i class="fa-solid fa-envelope"></i><input type="email" id="email" required></div>
           </div>
 
-          <!-- PASSWORD -->
           <div class="input-group">
-
-            <label>Password</label>
-
-            <div class="input-box">
-
-              <i class="fa-solid fa-lock"></i>
-
-              <input
-                type="password"
-                id="password"
-                placeholder="Create password"
-                required>
-
-            </div>
-
+            <label for="password">Password</label>
+            <div class="input-box"><i class="fa-solid fa-lock"></i><input type="password" id="password" minlength="6" required></div>
           </div>
 
-          <!-- CONFIRM PASSWORD -->
           <div class="input-group">
-
-            <label>Confirm Password</label>
-
-            <div class="input-box">
-
-              <i class="fa-solid fa-lock"></i>
-
-              <input
-                type="password"
-                id="confirmPassword"
-                placeholder="Confirm password"
-                required>
-
-            </div>
-
+            <label for="confirmPassword">Confirm password</label>
+            <div class="input-box"><i class="fa-solid fa-lock"></i><input type="password" id="confirmPassword" minlength="6" required></div>
           </div>
 
-          <!-- TERMS -->
-          <div class="terms">
-
-            <label>
-
-              <input type="checkbox" required>
-
-              I agree to the Terms & Conditions
-
-            </label>
-
-          </div>
-
-          <!-- REGISTER BUTTON -->
-          <button
-            type="submit"
-            class="register-btn">
-
-            Register
-
-          </button>
-
+          <div class="terms"><label><input type="checkbox" required> I agree to the Terms and Conditions</label></div>
+          <button type="submit" class="register-btn">Register</button>
         </form>
 
-        <!-- DIVIDER -->
-        <div class="divider">
-          <span>OR</span>
-        </div>
-
-        <!-- GOOGLE SIGNUP -->
-        <button class="google-btn">
-
-          <i class="fa-brands fa-google"></i>
-
-          Continue with Google
-
-        </button>
-
-        <!-- LOGIN LINK -->
-        <p class="login-text">
-
-          Already have an account?
-
-          <a href="login.html">Login</a>
-
-        </p>
-
+        <div class="divider"><span>OR</span></div>
+        <button class="google-btn" type="button"><i class="fa-brands fa-google"></i> Continue with Google</button>
+        <p class="login-text">Already have an account? <a href="login.html">Login</a></p>
       </div>
+    </section>
+  </main>
 
-    </div>
-
-  </div>
-
-  <!-- SUPABASE -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-
-  <!-- JS -->
   <script src="js/supabase.js"></script>
   <script src="js/auth.js"></script>
-
 </body>
 </html>
